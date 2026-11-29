@@ -4,10 +4,13 @@ Personal static portfolio website built with HTML, CSS, and JavaScript for **SIT
 
 ## Pages
 - `index.html` — Home page with profile photo and short introduction
-- `about.html` — Background, qualifications, and activities
-- `projects.html` — Portfolio showcasing Project 1, Project 2 (Hour of Code), and Project 3 (Robotics)
+- `about.html` — Background, technical interests, and activities
+- `projects.html` — Logic Gates, Hour of AI, and Robotics project details
+- `fortune.html` — Interactive programming and hardware fortune-cookie game
 
 ## Structure
 - `css/` — Modular stylesheets
 - `js/` — Interactive scripts
 - `assets/img/` — Images and project screenshots
+
+Open `index.html` in a browser to explore the site. Project video links currently open relevant YouTube search results; replace them with project-specific video URLs when available.

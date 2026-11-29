@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick a fortune cookie for a little programming and hardware humor.">
+  <title>Fortune Cookies | Nazrin Mammadli</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="Nazrin Mammadli, home"><span class="wordmark-mark" aria-hidden="true">N</span><span>Nazrin Mammadli</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="projects.html">Projects</a>
+        <a href="fortune.html" aria-current="page">Fortune Cookies</a>
+        <a class="github-link" href="https://github.com/sugar34/site_1101_portfolio" target="_blank" rel="noopener noreferrer" aria-label="View the portfolio repository on GitHub (opens in a new tab)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.63 10.63 0 0 1 5.57 0c2.13-1.45 3.06-1.15 3.06-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.02.75 2.06v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro container fortune-intro">
+      <p class="eyebrow">A small break from debugging ( *¯ ³¯*)♡</p>
+      <h1>Choose your <span>fortune ⤵</span></h1>
+      <p>Pick one of the cookies below. It may know something about code—or just have a very specific opinion about your wiring...</p>
+    </section>
+    <section class="fortune-section">
+      <div class="container fortune-panel framed" data-fortune-game>
+        <div class="cookie-grid" aria-label="Choose a fortune cookie">
+          <button class="fortune-cookie" type="button" aria-label="Open fortune cookie 1"><span class="cookie-shape" aria-hidden="true"></span><span class="cookie-number">01</span></button>
+          <button class="fortune-cookie" type="button" aria-label="Open fortune cookie 2"><span class="cookie-shape" aria-hidden="true"></span><span class="cookie-number">02</span></button>
+          <button class="fortune-cookie" type="button" aria-label="Open fortune cookie 3"><span class="cookie-shape" aria-hidden="true"></span><span class="cookie-number">03</span></button>
+          <button class="fortune-cookie" type="button" aria-label="Open fortune cookie 4"><span class="cookie-shape" aria-hidden="true"></span><span class="cookie-number">04</span></button>
+          <button class="fortune-cookie" type="button" aria-label="Open fortune cookie 5"><span class="cookie-shape" aria-hidden="true"></span><span class="cookie-number">05</span></button>
+        </div>
+        <p class="fortune-hint" data-fortune-hint>Choose any cookie to crack it open.</p>
+        <div class="fortune-result" data-fortune-result aria-live="polite" aria-atomic="true" hidden>
+          <span class="result-label">Your fortune</span>
+          <p data-fortune-text></p>
+        </div>
+        <button class="button button-gold reset-button" type="button" data-fortune-reset hidden>Try Another Cookie <span aria-hidden="true">↻</span></button>
+        <noscript><p class="noscript-note">Turn on JavaScript to open a fortune cookie.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><p>Made for <strong>SITE 1101</strong> · ADA University</p><a href="https://github.com/sugar34/site_1101_portfolio" target="_blank" rel="noopener noreferrer">View this portfolio on GitHub <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>
