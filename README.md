@@ -4,9 +4,9 @@ Personal static portfolio website built with HTML, CSS, and JavaScript for **SIT
 
 ## Pages
 - `index.html` — Home page with profile photo and short introduction
-- `about.html` — Background, technical interests, and activities
+- `about.html` — Background, technical interests, and a wheel with my interests
 - `projects.html` — Logic Gates, Hour of AI, and Robotics project details
-- `fortune.html` — Interactive programming and hardware fortune-cookie game
+- `fortune.html` — Interactive fortune-cookie game with topics in programming and hardware 
 
 ## Structure
 - `css/` — Modular stylesheets
