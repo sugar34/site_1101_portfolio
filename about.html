@@ -54,15 +54,61 @@
       </div>
     </section>
 
-    <section class="section activities-section">
-      <div class="container activities-layout">
+    <section class="section section-paper" aria-labelledby="languages-title">
+      <div class="container languages-layout">
         <div>
-          <p class="eyebrow">Outside the lecture hall</p>
-          <h2>doing everything and nothing at the same time◝(ᵔᵕᵔ)◜</h2>
+          <p class="eyebrow">Languages</p>
+          <h2 id="languages-title">Languages that Im yapping in</h2>
         </div>
-        <div class="activity-cards">
-          <article class="activity-card"><span class="activity-symbol" aria-hidden="true">辩</span><h3>Debate</h3><p>I enjoy building a clear argument, listening closely, and seeing a question from another point of view.</p></article>
-          <article class="activity-card"><span class="activity-symbol" aria-hidden="true">機</span><h3>Robotics team</h3><p>Working on robotics lets me combine practical problem-solving with the patience of testing and adjusting a build.</p></article>
+        <ul class="language-list">
+          <li><span>Azerbaijani</span><strong>Native</strong></li>
+          <li><span>Russian</span><strong>Native</strong></li>
+          <li><span>English</span><strong>C1</strong></li>
+          <li><span>Chinese</span><strong>HSK 3</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wheel-section" aria-labelledby="wheel-title">
+      <div class="container">
+        <div class="wheel-heading">
+          <p class="eyebrow">A little spin of wheel</p>
+          <h2 id="wheel-title">additional facts about me!(=^・^=)</h2>
+        </div>
+        <div class="wheel-layout" data-fact-wheel>
+          <div class="wheel-column">
+            <div class="wheel-stage">
+              <span class="wheel-pointer" aria-hidden="true"></span>
+              <div class="fact-wheel" data-wheel-disc>
+                <svg class="wheel-sectors" viewBox="0 0 400 400" role="img" aria-label="Eight-sector wheel: Books, Anime, Hobbies, Subject, Dinosaur, Musicians, Game, Season">
+                  <path class="wheel-sector wheel-sector-red" d="M200 200 L129.7 30 A184 184 0 0 1 270.3 30 Z"/>
+                  <path class="wheel-sector wheel-sector-gold" d="M200 200 L270.3 30 A184 184 0 0 1 370 129.7 Z"/>
+                  <path class="wheel-sector wheel-sector-red" d="M200 200 L370 129.7 A184 184 0 0 1 370 270.3 Z"/>
+                  <path class="wheel-sector wheel-sector-gold" d="M200 200 L370 270.3 A184 184 0 0 1 270.3 370 Z"/>
+                  <path class="wheel-sector wheel-sector-red" d="M200 200 L270.3 370 A184 184 0 0 1 129.7 370 Z"/>
+                  <path class="wheel-sector wheel-sector-gold" d="M200 200 L129.7 370 A184 184 0 0 1 30 270.3 Z"/>
+                  <path class="wheel-sector wheel-sector-red" d="M200 200 L30 270.3 A184 184 0 0 1 30 129.7 Z"/>
+                  <path class="wheel-sector wheel-sector-gold" d="M200 200 L30 129.7 A184 184 0 0 1 129.7 30 Z"/>
+                  <text class="wheel-label wheel-label-light" x="200" y="75">Books</text>
+                  <text class="wheel-label wheel-label-dark" x="288" y="112">Anime</text>
+                  <text class="wheel-label wheel-label-light" x="324" y="204">Hobbies</text>
+                  <text class="wheel-label wheel-label-dark" x="288" y="298">Subject</text>
+                  <text class="wheel-label wheel-label-light" x="200" y="337">Dinosaur</text>
+                  <text class="wheel-label wheel-label-dark" x="109" y="298">Musicians</text>
+                  <text class="wheel-label wheel-label-light" x="75" y="204">Game</text>
+                  <text class="wheel-label wheel-label-dark" x="109" y="112">Season</text>
+                  <circle class="wheel-rim" cx="200" cy="200" r="190"/>
+                </svg>
+                <span class="wheel-medallion" aria-hidden="true">福</span>
+              </div>
+            </div>
+            <button class="button button-gold wheel-spin-button" type="button" data-wheel-spin>Spin the Wheel</button>
+          </div>
+          <article class="wheel-result framed" data-wheel-result aria-live="polite" aria-atomic="true" hidden>
+            <p class="eyebrow" data-wheel-category></p>
+            <h3 data-wheel-title></h3>
+            <ul data-wheel-items></ul>
+          </article>
         </div>
       </div>
     </section>
