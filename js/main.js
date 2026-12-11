@@ -139,3 +139,179 @@ if (wheelGame) {
     spinTimer = window.setTimeout(finishSpin, spinDuration + 100);
   });
 }
+
+const exploringScroll = document.querySelector("[data-exploring-scroll]");
+
+if (exploringScroll) {
+  const trigger = exploringScroll.querySelector(".scroll-trigger");
+  const prompt = exploringScroll.querySelector("[data-scroll-prompt]");
+  const panel = exploringScroll.querySelector(".scroll-panel");
+
+  trigger.addEventListener("click", () => {
+    const expanded = trigger.getAttribute("aria-expanded") !== "true";
+    trigger.setAttribute("aria-expanded", String(expanded));
+    trigger.setAttribute("aria-label", expanded
+      ? "Roll up the scroll"
+      : "Unroll the scroll to see what I’m exploring");
+    prompt.textContent = expanded
+      ? "Roll up the scroll"
+      : "Unroll the scroll to see what I’m exploring";
+    panel.setAttribute("aria-hidden", String(!expanded));
+    panel.inert = !expanded;
+    exploringScroll.classList.toggle("is-expanded", expanded);
+  });
+}
+
+const lanternStage = document.querySelector("[data-lantern-stage]");
+
+if (lanternStage) {
+  const lanternElements = Array.from(lanternStage.querySelectorAll("[data-lantern]"));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const maxAngle = Math.PI / 4;
+  const gravity = 8.5;
+  const damping = 1.2;
+  let animationFrame = 0;
+  let previousFrameTime = 0;
+
+  const lanterns = lanternElements.map((element, index) => ({
+    element,
+    angle: 0,
+    velocity: 0,
+    tasselAngle: 0,
+    breezePhase: index * 1.9,
+    dragging: false,
+    lastAngle: 0,
+    lastMoveTime: 0,
+    dragDistance: 0,
+    lastPointerX: 0,
+    lastPointerTime: 0,
+    lastPointerReleaseTime: 0,
+    lastBrushTime: 0,
+    glowTimer: 0
+  }));
+
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const lightLantern = (lantern) => {
+    lantern.element.classList.add("is-lit");
+    window.clearTimeout(lantern.glowTimer);
+    lantern.glowTimer = window.setTimeout(() => {
+      lantern.element.classList.remove("is-lit");
+    }, 650);
+  };
+  const setAngle = (lantern, angle) => {
+    lantern.angle = clamp(angle, -maxAngle, maxAngle);
+    lantern.element.style.transform = `rotate(${lantern.angle}rad)`;
+    lantern.element.style.setProperty("--tassel-angle", `${-lantern.angle * 18}deg`);
+  };
+
+  lanterns.forEach((lantern) => {
+    const element = lantern.element;
+
+    element.addEventListener("pointerdown", (event) => {
+      if (reducedMotion.matches || event.button !== 0) return;
+      event.preventDefault();
+      element.setPointerCapture(event.pointerId);
+      lantern.dragging = true;
+      lantern.velocity = 0;
+      lantern.dragDistance = 0;
+      lantern.lastMoveTime = performance.now();
+      lantern.lastAngle = lantern.angle;
+      element.classList.add("is-dragging");
+      lightLantern(lantern);
+    });
+
+    element.addEventListener("pointermove", (event) => {
+      const now = performance.now();
+
+      if (lantern.dragging && !reducedMotion.matches) {
+        const stageBounds = lanternStage.getBoundingClientRect();
+        const pivotX = stageBounds.left + element.offsetLeft + element.offsetWidth / 2;
+        const pivotY = stageBounds.top;
+        const nextAngle = clamp(Math.atan2(event.clientX - pivotX, event.clientY - pivotY), -maxAngle, maxAngle);
+        const elapsed = Math.max(1, now - lantern.lastMoveTime);
+        lantern.velocity = clamp((nextAngle - lantern.lastAngle) / (elapsed / 1000), -5.5, 5.5);
+        lantern.dragDistance += Math.abs(nextAngle - lantern.lastAngle);
+        setAngle(lantern, nextAngle);
+        lantern.lastAngle = nextAngle;
+        lantern.lastMoveTime = now;
+        return;
+      }
+
+      if (reducedMotion.matches || event.pointerType !== "mouse" || now - lantern.lastBrushTime < 450) return;
+      const elapsed = Math.max(1, now - lantern.lastPointerTime);
+      const speed = Math.abs(event.clientX - lantern.lastPointerX) / elapsed;
+      if (lantern.lastPointerTime && speed > 1.1) {
+        lantern.velocity += clamp((event.clientX - lantern.lastPointerX) * 0.018, -2.2, 2.2);
+        lantern.lastBrushTime = now;
+        lightLantern(lantern);
+      }
+      lantern.lastPointerX = event.clientX;
+      lantern.lastPointerTime = now;
+    });
+
+    const releasePointer = (event) => {
+      if (!lantern.dragging) return;
+      lantern.dragging = false;
+      element.classList.remove("is-dragging");
+      lantern.lastPointerReleaseTime = performance.now();
+      if (lantern.dragDistance < 0.07) {
+        lantern.velocity = element.classList.contains("lantern-left") ? 2.4 : -2.4;
+      }
+      if (element.hasPointerCapture(event.pointerId)) element.releasePointerCapture(event.pointerId);
+    };
+
+    element.addEventListener("pointerup", releasePointer);
+    element.addEventListener("pointercancel", releasePointer);
+    element.addEventListener("click", (event) => {
+      if (reducedMotion.matches || event.detail !== 0 || performance.now() - lantern.lastPointerReleaseTime < 400) return;
+      lantern.velocity += element.classList.contains("lantern-left") ? 2.4 : -2.4;
+      lightLantern(lantern);
+    });
+  });
+
+  const animateLanterns = (time) => {
+    if (reducedMotion.matches) {
+      animationFrame = 0;
+      return;
+    }
+
+    const elapsed = previousFrameTime ? Math.min((time - previousFrameTime) / 1000, 0.04) : 0;
+    previousFrameTime = time;
+    lanterns.forEach((lantern) => {
+      if (lantern.dragging) return;
+      const breeze = Math.sin(time * 0.0008 + lantern.breezePhase) * 0.16;
+      const acceleration = -gravity * Math.sin(lantern.angle) - damping * lantern.velocity + breeze;
+      lantern.velocity += acceleration * elapsed;
+      lantern.velocity *= Math.exp(-0.035 * elapsed);
+      setAngle(lantern, lantern.angle + lantern.velocity * elapsed);
+    });
+    animationFrame = window.requestAnimationFrame(animateLanterns);
+  };
+
+  const updateMotionPreference = () => {
+    lanterns.forEach((lantern) => {
+      lantern.element.disabled = reducedMotion.matches;
+      if (reducedMotion.matches) {
+        lantern.dragging = false;
+        lantern.velocity = 0;
+        lantern.element.classList.remove("is-dragging");
+        setAngle(lantern, 0);
+      }
+    });
+
+    if (reducedMotion.matches && animationFrame) {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    } else if (!reducedMotion.matches && !animationFrame) {
+      previousFrameTime = 0;
+      animationFrame = window.requestAnimationFrame(animateLanterns);
+    }
+  };
+
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener("change", updateMotionPreference);
+  } else {
+    reducedMotion.addListener(updateMotionPreference);
+  }
+  updateMotionPreference();
+}

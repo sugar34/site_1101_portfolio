@@ -28,6 +28,22 @@
 
   <main id="main-content">
     <section class="page-intro container">
+      <div class="lantern-stage" data-lantern-stage aria-label="Interactive Chinese lanterns">
+        <button class="lantern lantern-left" type="button" data-lantern aria-label="Swing left Chinese lantern">
+          <span class="lantern-cord" aria-hidden="true"></span>
+          <span class="lantern-top-cap" aria-hidden="true"></span>
+          <span class="lantern-body" aria-hidden="true"><span class="lantern-emblem">福</span></span>
+          <span class="lantern-bottom-cap" aria-hidden="true"></span>
+          <span class="lantern-tassel" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <button class="lantern lantern-right" type="button" data-lantern aria-label="Swing right Chinese lantern">
+          <span class="lantern-cord" aria-hidden="true"></span>
+          <span class="lantern-top-cap" aria-hidden="true"></span>
+          <span class="lantern-body" aria-hidden="true"><span class="lantern-emblem">福</span></span>
+          <span class="lantern-bottom-cap" aria-hidden="true"></span>
+          <span class="lantern-tassel" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
       <p class="eyebrow">A little about me!</p>
       <h1>Learning across <span>code and circuits ˙𐃷˙</span></h1>
       <p>I’m interested in all the parts: understanding a problem, making something that works, and learning from the parts that don’t lol (˶>⩊<˶)</p>
@@ -42,15 +58,29 @@
           <p>I’m still building my foundations, and I enjoy getting to apply them in practical work. A circuit on a breadboard or a robot on a test course can make an abstract idea feel very real. The coolest feeling ever!!⋆˙⟡ </p>
           <div class="callout"><span class="callout-mark" aria-hidden="true">✦</span><p>I’m at my best when I can try an idea, see what happens, and improve it one step at a time...and hope it will work out （╥ ω ╥）</p></div>
         </article>
-        <aside class="about-panel framed" aria-labelledby="interests-title">
-          <p class="eyebrow">What I’m exploring ୨ৎ</p>
-          <h2 id="interests-title">Skills &amp; interests</h2>
-          <ul class="skill-list">
-            <li><span>01</span><div><h3>Programming</h3><p>C · C++ · Python</p></div></li>
-            <li><span>02</span><div><h3>Web basics</h3><p>HTML · CSS · JavaScript</p></div></li>
-            <li><span>03</span><div><h3>Making &amp; testing</h3><p>Microcontrollers · ESP32 · low level programming</p></div></li>
-          </ul>
-        </aside>
+        <section class="exploring-scroll" data-exploring-scroll aria-label="Skills and interests scroll">
+          <span class="scroll-rod scroll-rod-top" aria-hidden="true"></span>
+          <button class="scroll-trigger" type="button" aria-expanded="false" aria-controls="exploring-scroll-body" aria-label="Unroll the scroll to see what I’m exploring">
+            <span class="scroll-sparkle" aria-hidden="true">✦</span>
+            <span class="scroll-prompt" data-scroll-prompt>Unroll the scroll to see what I’m exploring</span>
+            <span class="scroll-indicator" aria-hidden="true">⌄</span>
+          </button>
+          <span class="scroll-rod scroll-rod-closed-bottom" aria-hidden="true"></span>
+          <div class="scroll-panel" id="exploring-scroll-body" aria-hidden="true" inert>
+            <div class="scroll-panel-inner">
+              <div class="scroll-paper">
+                <p class="eyebrow">What I’m exploring ୨ৎ</p>
+                <h2 id="interests-title">Skills &amp; interests</h2>
+                <ul class="skill-list">
+                  <li><span>01</span><div><h3>Programming</h3><p>C · C++ · Python</p></div></li>
+                  <li><span>02</span><div><h3>Web basics</h3><p>HTML · CSS · JavaScript</p></div></li>
+                  <li><span>03</span><div><h3>Making &amp; testing</h3><p>Microcontrollers · ESP32 · low level programming</p></div></li>
+                </ul>
+              </div>
+              <span class="scroll-rod scroll-rod-bottom" aria-hidden="true"></span>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
